@@ -163,7 +163,7 @@ func (r *Resolved) RequireAPIURL() (string, error) {
 func (r *Resolved) RequireInfra() (string, error) {
 	if !r.Infrastructure.IsSet() {
 		return "", errs.Usage("no infrastructure selected").
-			WithHint("run: ups context set --infra <id>   (or pass --infra)")
+			WithHint("run: ups context set --infra-id <id>   (or pass --infra <id> for this command)")
 	}
 	return r.Infrastructure.Value, nil
 }
