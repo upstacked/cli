@@ -22,8 +22,10 @@ hang — but it means:
   runbook run all confirm first. Without a terminal they fail rather than proceeding.
 - **`ups login` cannot prompt for a password.** Use `--password-stdin`, or set
   `UPSTACKED_TOKEN` in the environment and skip login entirely.
-- **`ups init` and `ups context set` want to show a picker.** Pass `--non-interactive` and
-  the explicit ids, or they fail.
+- **`ups init` and `ups context set` can show a picker.** Use `ups init --non-interactive`
+  for setup. To save defaults without a picker, use `ups context set --infra-id 42` or
+  `ups context set --server staging`. The global `--infra` and `--api-url` flags only
+  override the current command.
 
 `--yes` suppresses the *prompt*, not the *safety*. It does not permit deletions in
 `ups apply` — that still needs `--allow-delete` — and it does not lower any other guard.

@@ -75,8 +75,8 @@ func newContextSetCmd(app *App) *cobra.Command {
 With no flags on a terminal, this lists the infrastructures you can see
 and lets you pick one.`,
 		Example: `  ups context set
-  ups context set --infra 42
-  ups context set --api-url staging`,
+  ups context set --infra-id 42
+  ups context set --server staging`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			name := app.Resolved.ProfileName
 			if app.File.Profiles == nil {
